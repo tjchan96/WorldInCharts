@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>World in Charts — History &amp; Data, Measured</title>
+  <meta name="description" content="Source-backed interactive tools for world history and global statistics: HistoryFlow and StatsQA." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" title="World in Charts home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">World in Charts</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="https://history.worldincharts.com" title="Open HistoryFlow (world history flow chart and borders map)">History</a>
+        <a href="https://stats.worldincharts.com" title="Open StatsQA (source-backed world statistics Q&amp;A)">Stats</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">worldincharts.com</p>
+      <h1>The world, measured and sourced.</h1>
+      <p class="lede">
+        Two static, browser-first tools built on open datasets. Every border, area, and number traces directly to its source — no invented figures, no accounts.
+      </p>
+    </section>
+
+    <section class="cards" aria-label="Projects">
+      <article class="card">
+        <div class="card-head">
+          <span class="pill pill-history">history.worldincharts.com</span>
+          <span class="status">In setup</span>
+        </div>
+        <h2>HistoryFlow</h2>
+        <p class="card-desc">
+          A Histomap-style vertical flow chart of world history (3400 BCE–2024 CE) where band width is measured land area in km², docked beside a synchronized world borders map.
+        </p>
+        <ul class="meta">
+          <li><strong>Dataset:</strong> Cliopatria (Seshat Global History Databank)</li>
+          <li><strong>Interaction:</strong> Hover any band to scrub the year and highlight borders; click to pin</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://history.worldincharts.com" title="Visit HistoryFlow at history.worldincharts.com">Open HistoryFlow</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="pill pill-stats">stats.worldincharts.com</span>
+          <span class="status">In setup</span>
+        </div>
+        <h2>StatsQA</h2>
+        <p class="card-desc">
+          Type a statistics question in plain English and get a line, bar, or world-map chart computed directly from Our World in Data Parquet files in your browser.
+        </p>
+        <ul class="meta">
+          <li><strong>Dataset:</strong> ~200 Our World in Data series, refreshed nightly</li>
+          <li><strong>Guardrail:</strong> Fixed DuckDB-WASM SQL templates with full citation under every chart</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://stats.worldincharts.com" title="Visit StatsQA at stats.worldincharts.com">Open StatsQA</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>World in Charts</span>
+      <span>Static sites hosted on GitHub Pages · Open data with attribution</span>
+    </div>
+  </footer>
+</body>
+</html>
