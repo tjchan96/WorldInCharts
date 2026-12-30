@@ -1,12 +1,14 @@
 # DNS & GitHub Pages setup for `weirengames.com`
 
-All three sites are static GitHub Pages repos under `tjchan96`:
+One site, built from three public repos under `tjchan96` and published by `WorldInCharts`:
 
-| Repo | Custom domain | `CNAME` file |
+| Address | Repo | Pages custom domain |
 | --- | --- | --- |
-| `tjchan96/WorldInCharts` | `weirengames.com` | `site/CNAME` |
-| `tjchan96/HistoryFlow` | `history.weirengames.com` | `public/CNAME` |
-| `tjchan96/StatsQA` | `stats.weirengames.com` | `public/CNAME` |
+| `weirengames.com` | `WorldInCharts` (`site/`) | `weirengames.com` |
+| `weirengames.com/history/` | `HistoryFlow` | `history.weirengames.com`, only forwards |
+| `weirengames.com/stats/` | `StatsQA` | `stats.weirengames.com`, only forwards |
+
+The two old addresses forward from each repo's `redirect/` folder, keeping the page and question.
 
 ## 1. DNS records (Cloudflare)
 
