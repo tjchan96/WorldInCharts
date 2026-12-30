@@ -1,27 +1,12 @@
 :root {
-  --bg: #faf8f4;
-  --surface: #ffffff;
-  --ink: #17191c;
-  --muted: #5a626e;
-  --line: #e4dfd5;
-  --accent: #1e5b8a;
-  --accent-hover: #17486e;
-  --terra: #b85a2b;
-  --radius: 12px;
-  --max: 1040px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121417;
-    --surface: #1a1d22;
-    --ink: #f1efe9;
-    --muted: #a3aab5;
-    --line: #2b3038;
-    --accent: #5ba4dc;
-    --accent-hover: #79b7e6;
-    --terra: #e08252;
-  }
+  color-scheme: dark;
+  --bg: #060a13;
+  --surface: #0c1322;
+  --ink: #e9eef7;
+  --muted: #98a6bf;
+  --line: #1d2941;
+  --accent: #1f5fbf;
+  --accent-hover: #2b71d9;
 }
 
 * {
@@ -33,17 +18,20 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.55;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
 .container {
-  width: 100%;
-  max-width: var(--max);
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 20px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .topbar {
@@ -51,8 +39,12 @@ body {
   background: var(--surface);
 }
 
+.topbar .container {
+  max-width: 1320px;
+}
+
 .topbar-inner {
-  height: 64px;
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -60,205 +52,149 @@ body {
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   text-decoration: none;
   color: var(--ink);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 20px;
   letter-spacing: -0.01em;
-}
-
-.brand-mark {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  background: linear-gradient(135deg, var(--accent) 50%, var(--terra) 50%);
 }
 
 .nav {
   display: flex;
-  gap: 20px;
+  align-self: stretch;
+  gap: 28px;
 }
 
 .nav a {
+  display: flex;
+  align-items: center;
   text-decoration: none;
   color: var(--muted);
-  font-weight: 500;
-  font-size: 15px;
-  padding: 6px 2px;
+  font-weight: 600;
+  font-size: 16px;
+  border-bottom: 2px solid transparent;
+  border-top: 2px solid transparent;
 }
 
 .nav a:hover,
 .nav a:focus-visible {
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
-main {
-  flex: 1;
-  padding-top: 56px;
-  padding-bottom: 64px;
+.nav a.active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
-.hero {
-  max-width: 700px;
-  margin-bottom: 44px;
+@media (max-width: 480px) {
+  .brand {
+    font-size: 17px;
+  }
+
+  .nav {
+    gap: 18px;
+  }
+
+  .nav a {
+    font-size: 15px;
+  }
 }
 
-.eyebrow {
-  margin: 0 0 10px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-h1 {
-  margin: 0 0 16px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(32px, 5vw, 46px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-
-.lede {
-  margin: 0;
-  font-size: 18px;
-  color: var(--muted);
-}
-
-.cards {
+.games {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 28px 0 40px;
 }
 
-.card {
+.game {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-.card-head {
+.featured {
+  grid-column: 1 / -1;
+}
+
+.banner,
+.banner img {
+  display: block;
+}
+
+.banner img {
+  width: 100%;
+  height: auto;
+}
+
+.featured .banner img {
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  object-position: center 8%;
+}
+
+.links {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
-}
-
-.pill {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-.pill-history {
-  background: color-mix(in srgb, var(--terra) 14%, transparent);
-  color: var(--terra);
-}
-
-.pill-stats {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
-}
-
-.status {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.card h2 {
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 26px;
-  line-height: 1.2;
-}
-
-.card-desc {
-  margin: 0;
-  font-size: 15px;
-  color: var(--muted);
-}
-
-.meta {
-  margin: 0;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.meta strong {
-  color: var(--ink);
-}
-
-.card-actions {
-  margin-top: auto;
-  padding-top: 8px;
+  padding: 14px;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 10px 16px;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid transparent;
   border-radius: 8px;
-  transition: background-color 0.15s ease;
-}
-
-.btn-primary {
   background: var(--accent);
   color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-primary:hover,
-.btn-primary:focus-visible {
+.btn:hover {
   background: var(--accent-hover);
 }
 
-.footer {
-  border-top: 1px solid var(--line);
-  padding: 20px 0;
-  font-size: 13px;
-  color: var(--muted);
+.btn-line {
+  background: transparent;
+  border-color: #3a4c70;
+  color: var(--ink);
 }
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+.btn-line:hover {
+  background: var(--line);
 }
 
-@media (max-width: 760px) {
-  .cards {
+a:focus-visible {
+  outline: 2px solid #7db2ff;
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.os {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: 6px;
+}
+
+@media (max-width: 860px) {
+  .games {
     grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 16px;
   }
 
-  main {
-    padding-top: 36px;
-  }
-
-  .card {
-    padding: 22px;
+  .featured .banner img {
+    aspect-ratio: 920 / 430;
   }
 }

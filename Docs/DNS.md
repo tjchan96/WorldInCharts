@@ -1,32 +1,25 @@
-# DNS & GitHub Pages setup for `worldincharts.com`
+# DNS & GitHub Pages setup for `weirengames.com`
 
 All three sites are static GitHub Pages repos under `tjchan96`:
 
 | Repo | Custom domain | `CNAME` file |
 | --- | --- | --- |
-| `tjchan96/WorldInCharts` | `worldincharts.com` | `site/CNAME` |
-| `tjchan96/HistoryFlow` | `history.worldincharts.com` | `public/CNAME` |
-| `tjchan96/StatsQA` | `stats.worldincharts.com` | `public/CNAME` |
+| `tjchan96/WorldInCharts` | `weirengames.com` | `site/CNAME` |
+| `tjchan96/HistoryFlow` | `history.weirengames.com` | `public/CNAME` |
+| `tjchan96/StatsQA` | `stats.weirengames.com` | `public/CNAME` |
 
-## 1. DNS records at your registrar (Cloudflare / Porkbun / etc.)
+## 1. DNS records (Cloudflare)
 
-Add these records for `worldincharts.com` (official GitHub Pages IPs, verified 2026-12-14):
+`weirengames.com` was bought at Cloudflare on 2026-12-30 (account `weirendev`, renews itself each December 30). Every record is **DNS only** (grey cloud), so GitHub can issue and renew the HTTPS certificates.
 
-| Type | Name / Host | Value / Target | Proxy (if Cloudflare) |
-| --- | --- | --- | --- |
-| `A` | `@` | `185.199.108.153` | DNS only |
-| `A` | `@` | `185.199.109.153` | DNS only |
-| `A` | `@` | `185.199.110.153` | DNS only |
-| `A` | `@` | `185.199.111.153` | DNS only |
-| `AAAA` | `@` | `2606:50c0:8000::153` | DNS only |
-| `AAAA` | `@` | `2606:50c0:8001::153` | DNS only |
-| `AAAA` | `@` | `2606:50c0:8002::153` | DNS only |
-| `AAAA` | `@` | `2606:50c0:8003::153` | DNS only |
-| `CNAME` | `www` | `tjchan96.github.io` | DNS only |
-| `CNAME` | `history` | `tjchan96.github.io` | DNS only |
-| `CNAME` | `stats` | `tjchan96.github.io` | DNS only |
+| Type | Name | Target |
+| --- | --- | --- |
+| `CNAME` | `@` | `tjchan96.github.io` |
+| `CNAME` | `www` | `tjchan96.github.io` |
+| `CNAME` | `history` | `tjchan96.github.io` |
+| `CNAME` | `stats` | `tjchan96.github.io` |
 
-*(Set Cloudflare proxy to **DNS only** while GitHub Pages provisions Let's Encrypt HTTPS certificates.)*
+Cloudflare turns the `@` record into GitHub's own IPv4 and IPv6 addresses, so those are never listed by hand.
 
 ## 2. GitHub repo & Pages settings (repeat for each of the 3 repos)
 
@@ -38,5 +31,5 @@ Add these records for `worldincharts.com` (official GitHub Pages IPs, verified 2
    ```
 3. In GitHub → **Settings → Pages**:
    - **Source:** `GitHub Actions`
-   - **Custom domain:** enter `worldincharts.com`, `history.worldincharts.com`, or `stats.worldincharts.com`
+   - **Custom domain:** enter `weirengames.com`, `history.weirengames.com`, or `stats.weirengames.com`
    - Once DNS verifies, enable **Enforce HTTPS**.

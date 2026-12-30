@@ -1,7 +1,7 @@
-# World in Charts (Hub)
+# WeirenGames site
 
-Root landing page for `worldincharts.com`, linking to:
-- **HistoryFlow** — `https://history.worldincharts.com`
-- **StatsQA** — `https://stats.worldincharts.com`
+The Games tab at `weirengames.com` (`site/`, plain HTML and CSS): each game's banner and store links, nothing else. The other two tabs are their own repos:
+- **History** (`HistoryFlow`): `https://history.weirengames.com`
+- **Stats** (`StatsQA`): `https://stats.weirengames.com`
 
-See [Docs/DNS.md](Docs/DNS.md) for registrar DNS records and GitHub Pages setup, and [Docs/Decisions.md](Docs/Decisions.md) for architecture decisions.
+Pushing `main` publishes. Banners in `site/img` come from the approved Steam store capsules. DNS and Pages setup: [Docs/DNS.md](Docs/DNS.md). Decisions: [Docs/Decisions.md](Docs/Decisions.md).
