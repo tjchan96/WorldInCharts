@@ -8,7 +8,7 @@ One site, built from three public repos under `tjchan96` and published by `World
 | `weirengames.com/history/` | `HistoryFlow` | `history.weirengames.com`, only forwards |
 | `weirengames.com/stats/` | `StatsQA` | `stats.weirengames.com`, only forwards |
 
-The two old addresses forward from each repo's `redirect/` folder, keeping the page and question.
+The two old addresses forward with a script in each repo's `index.html`, keeping the question.
 
 ## 1. DNS records (Cloudflare)
 
