@@ -10,16 +10,16 @@ All three sites are static GitHub Pages repos under `tjchan96`:
 
 ## 1. DNS records (Cloudflare)
 
-`weirengames.com` was bought at Cloudflare on 2026-12-30 (account `weirendev`, renews itself each December 30). Every record is **DNS only** (grey cloud), so GitHub can issue and renew the HTTPS certificates.
+`weirengames.com` was bought at Cloudflare on 2026-12-30 (account `weirendev`, renews itself each December 30).
 
-| Type | Name | Target |
-| --- | --- | --- |
-| `CNAME` | `@` | `tjchan96.github.io` |
-| `CNAME` | `www` | `tjchan96.github.io` |
-| `CNAME` | `history` | `tjchan96.github.io` |
-| `CNAME` | `stats` | `tjchan96.github.io` |
+| Type | Name | Target | Proxy |
+| --- | --- | --- | --- |
+| `CNAME` | `@` | `tjchan96.github.io` | Proxied |
+| `CNAME` | `www` | `tjchan96.github.io` | Proxied |
+| `CNAME` | `history` | `tjchan96.github.io` | DNS only |
+| `CNAME` | `stats` | `tjchan96.github.io` | DNS only |
 
-Cloudflare turns the `@` record into GitHub's own IPv4 and IPv6 addresses, so those are never listed by hand.
+GitHub issued certificates for `history` and `stats`, but never got past `new` for the main address (over an hour, 2026-12-30). So `@` and `www` go through Cloudflare, which supplies their certificate. Keep Cloudflare's SSL/TLS mode on **Full**: `Full (strict)` breaks the Games page while GitHub has no certificate for it, and `Flexible` leaves the GitHub leg unencrypted. GitHub's own "Enforce HTTPS" stays off for this repo.
 
 ## 2. GitHub repo & Pages settings (repeat for each of the 3 repos)
 
@@ -32,4 +32,4 @@ Cloudflare turns the `@` record into GitHub's own IPv4 and IPv6 addresses, so th
 3. In GitHub → **Settings → Pages**:
    - **Source:** `GitHub Actions`
    - **Custom domain:** enter `weirengames.com`, `history.weirengames.com`, or `stats.weirengames.com`
-   - Once DNS verifies, enable **Enforce HTTPS**.
+   - Once DNS verifies, enable **Enforce HTTPS** (`HistoryFlow` and `StatsQA` only, see above).
