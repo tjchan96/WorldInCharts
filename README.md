@@ -1,6 +1,6 @@
 # WeirenGames site
 
-The Games tab at `weirengames.com` (`site/`, plain HTML and CSS): each game's banner and store links, nothing else. The other two tabs are their own repos:
+The Games tab at `weirengames.com` (`site/`, plain HTML and CSS): each game's banner, store links and press kit, with our social accounts at the bottom. The other two tabs are their own repos:
 - **History** (`HistoryFlow`): `https://weirengames.com/history/`
 - **Stats** (`StatsQA`): `https://weirengames.com/stats/`
 

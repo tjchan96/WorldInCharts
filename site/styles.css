@@ -136,6 +136,7 @@ body {
 
 .links {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   padding: 14px;
 }
@@ -153,6 +154,7 @@ body {
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -187,6 +189,34 @@ a:focus-visible {
   margin-left: 6px;
 }
 
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: 40px;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.socials a:hover,
+.socials a:focus-visible {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.socials .icon {
+  width: 22px;
+  height: 22px;
+}
+
 @media (max-width: 860px) {
   .games {
     grid-template-columns: 1fr;
@@ -196,5 +226,23 @@ a:focus-visible {
 
   .featured .banner img {
     aspect-ratio: 920 / 430;
+  }
+}
+
+@media (max-width: 480px) {
+  .links {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .btn {
+    gap: 6px;
+    padding: 0 9px;
+    font-size: 15px;
+  }
+
+  .os {
+    gap: 6px;
+    margin-left: 0;
   }
 }
