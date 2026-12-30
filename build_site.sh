@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds History and Stats into site/, next to Games. Commit and push site/ to publish.
+# Builds History and Stats into site/, next to Games. pages.yml runs it on every publish.
 # Usage: build_site.sh [HistoryFlow folder] [StatsQA folder]   (default: the folders beside this one)
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"

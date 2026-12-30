@@ -4,4 +4,4 @@ The Games tab at `weirengames.com` (`site/`, plain HTML and CSS): each game's ba
 - **History** (`HistoryFlow`): `https://weirengames.com/history/`
 - **Stats** (`StatsQA`): `https://weirengames.com/stats/`
 
-`site/history` and `site/stats` are built files: never edit them here. After changing either repo, run `./build_site.sh`, commit `site/` and push `main`, which publishes. Banners in `site/img` come from the approved Steam store capsules. DNS and Pages setup: [Docs/DNS.md](Docs/DNS.md). Decisions: [Docs/Decisions.md](Docs/Decisions.md).
+`build_site.sh` builds the other two into `site/history` and `site/stats` (git-ignored). Pushing `main` here publishes all three, and so does a nightly run. After pushing HistoryFlow or StatsQA, publish with `gh workflow run pages.yml -R tjchan96/WorldInCharts`. Banners in `site/img` come from the approved Steam store capsules. DNS and Pages setup: [Docs/DNS.md](Docs/DNS.md). Decisions: [Docs/Decisions.md](Docs/Decisions.md).

@@ -2,3 +2,7 @@
 Thumbs.db
 node_modules/
 dist/
+
+site/history/
+site/stats/
+.build/

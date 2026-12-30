@@ -1,14 +1,17 @@
-name: Deploy Hub to GitHub Pages
+name: Deploy the whole site to GitHub Pages
 
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "41 20 * * *" # After StatsQA's nightly data refresh, so new numbers go live.
   workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: "pages"
@@ -23,6 +26,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Checkout History
+        uses: actions/checkout@v4
+        with:
+          repository: tjchan96/HistoryFlow
+          path: .build/history
+      - name: Checkout Stats
+        uses: actions/checkout@v4
+        with:
+          repository: tjchan96/StatsQA
+          path: .build/stats
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: .build/*/package-lock.json
+      - name: Build History and Stats
+        run: |
+          npm ci --prefix .build/history
+          npm ci --prefix .build/stats
+          ./build_site.sh .build/history .build/stats
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
@@ -32,3 +56,7 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Keep the nightly schedule on # GitHub turns schedules off after 60 days without a commit.
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
